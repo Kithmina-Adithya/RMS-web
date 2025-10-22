@@ -1,11 +1,15 @@
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { HorizontalScrollVacancies } from "@/components/HorizontalScrollVacancies";
+import { VerticalScrollVacancies } from "@/components/VerticalScrollVacancies";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Hero />
-      <HorizontalScrollVacancies />
+      <Header />
+      <div className="pt-20">
+        <Hero />
+        <VerticalScrollVacancies />
+      </div>
     </div>
   );
 };
