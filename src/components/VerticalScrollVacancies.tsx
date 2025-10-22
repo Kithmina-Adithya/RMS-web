@@ -110,6 +110,7 @@ export const VerticalScrollVacancies = () => {
       (entries) => {
         entries.forEach((entry) => {
           const id = parseInt(entry.target.getAttribute("data-id") || "0");
+          const index = parseInt(entry.target.getAttribute("data-index") || "0");
           const currentScrollY = window.scrollY;
           const scrollingDown = currentScrollY > lastScrollY.current;
           lastScrollY.current = currentScrollY;
@@ -120,11 +121,17 @@ export const VerticalScrollVacancies = () => {
             // Add visible class
             setVisibleCards((prev) => new Set(prev).add(id));
             
-            // Apply animation based on scroll direction
+            // Determine if card is on left (even) or right (odd) column
+            const isEvenIndex = index % 2 === 0;
+            
+            // Apply animation based on scroll direction and column position
+            element.classList.remove("opacity-0");
             if (scrollingDown) {
+              // Scrolling down: cards come from right
               element.classList.remove("animate-slide-in-left");
               element.classList.add("animate-slide-in-right");
             } else {
+              // Scrolling up: cards come from left
               element.classList.remove("animate-slide-in-right");
               element.classList.add("animate-slide-in-left");
             }
@@ -132,8 +139,8 @@ export const VerticalScrollVacancies = () => {
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -10% 0px",
+        threshold: 0.15,
+        rootMargin: "0px 0px -100px 0px",
       }
     );
 
@@ -148,38 +155,46 @@ export const VerticalScrollVacancies = () => {
 
   return (
     <>
-      <section id="vacancies" className="py-20 bg-background min-h-screen">
-        <div className="container mx-auto px-6">
-          <div className="mb-12 text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
+      <section id="vacancies" className="relative py-32 bg-background min-h-screen">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative container mx-auto px-6">
+          <div className="mb-20 text-center">
+            <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-text bg-clip-text text-transparent animate-fade-in-scale">
               Open Positions
             </h2>
-            <p className="text-muted-foreground text-lg mb-8">
-              Find your next career opportunity
+            <p className="text-muted-foreground text-xl mb-12 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: "0.2s" }}>
+              Discover opportunities that match your passion and expertise
             </p>
 
             {/* Search Bar */}
-            <div className="max-w-xl mx-auto relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+            <div className="max-w-2xl mx-auto relative animate-slide-up" style={{ animationDelay: "0.4s" }}>
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
               <Input
                 type="text"
                 placeholder="Search positions, departments, locations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 bg-secondary border-border h-12 text-foreground"
+                className="pl-12 bg-card/50 backdrop-blur-sm border-border/50 h-14 text-foreground rounded-xl hover:border-primary/50 transition-all duration-300 focus:shadow-glow"
               />
             </div>
           </div>
 
           {/* Vacancy Grid - 2 cards per row */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto">
             {filteredVacancies.map((vacancy, index) => (
               <div
                 key={vacancy.id}
                 data-id={vacancy.id}
-                className="vacancy-item opacity-0"
+                data-index={index}
+                className="vacancy-item opacity-0 transition-all duration-500"
                 style={{
                   minHeight: "500px",
+                  transitionDelay: `${(index % 2) * 100}ms`,
                 }}
               >
                 <VacancyCard vacancy={vacancy} onApply={setSelectedVacancy} />
@@ -188,8 +203,8 @@ export const VerticalScrollVacancies = () => {
           </div>
 
           {filteredVacancies.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-muted-foreground text-lg">
+            <div className="text-center py-20 animate-fade-in">
+              <p className="text-muted-foreground text-xl">
                 No positions found matching your search.
               </p>
             </div>
