@@ -155,7 +155,7 @@ export const VerticalScrollVacancies = () => {
 
   return (
     <>
-      <section id="vacancies" className="relative py-32 bg-background min-h-screen">
+      <section id="vacancies" className="relative py-32 bg-black min-h-screen">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -170,18 +170,7 @@ export const VerticalScrollVacancies = () => {
             <p className="text-muted-foreground text-xl mb-12 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: "0.2s" }}>
               Discover opportunities that match your passion and expertise
             </p>
-
-            {/* Search Bar */}
-            <div className="max-w-2xl mx-auto relative animate-slide-up" style={{ animationDelay: "0.4s" }}>
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-              <Input
-                type="text"
-                placeholder="Search positions, departments, locations..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 bg-card/50 backdrop-blur-sm border-border/50 h-14 text-foreground rounded-xl hover:border-primary/50 transition-all duration-300 focus:shadow-glow"
-              />
-            </div>
+            
           </div>
 
           {/* Vacancy Grid - 2 cards per row */}

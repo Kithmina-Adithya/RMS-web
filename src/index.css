@@ -2,62 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 98%;
+    /* Fully black background */
+    --background: 0 0% 0%; /* pure black */
+    --foreground: 0 0% 100%; /* white text */
 
-    --card: 0 5% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 5% 12%;
-    --popover-foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
 
     --primary: 0 65% 45%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 0 75% 55%;
 
-    --secondary: 0 5% 18%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 5% 18%;
-    --muted-foreground: 0 5% 65%;
-
     --accent: 0 75% 55%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 5% 22%;
-    --input: 0 5% 22%;
-    --ring: 0 65% 45%;
-
+    --border: 0 0% 20%;
     --radius: 0.75rem;
 
-    /* Custom tokens */
     --gradient-primary: linear-gradient(135deg, hsl(0 65% 45%), hsl(0 75% 55%));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 8%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0%), hsl(0 0% 0%));
     --gradient-text: linear-gradient(90deg, hsl(0 75% 55%), hsl(0 85% 65%));
-    --shadow-glow: 0 0 60px hsl(0 75% 55% / 0.25);
-    --shadow-card: 0 10px 40px hsl(0 0% 4% / 0.5);
-    --shadow-intense: 0 20px 60px hsl(0 75% 55% / 0.15);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-black text-white;
   }
 
   html {
@@ -70,16 +40,8 @@ All colors MUST be HSL.
     text-shadow: 0 0 40px hsl(0 75% 55% / 0.5);
   }
 
-  .parallax-slow {
-    transform: translateY(calc(var(--scroll-position, 0) * 0.3));
-  }
-
-  .parallax-fast {
-    transform: translateY(calc(var(--scroll-position, 0) * -0.5));
-  }
-
-  .reveal-text {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  .animate-text-reveal {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
     animation: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
   }
 
@@ -90,5 +52,23 @@ All colors MUST be HSL.
     to {
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blinkCaret {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: #facc15; }
+  }
+
+  .animate-typing {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 5s steps(100, end) forwards, blinkCaret 0.75s step-end infinite;
   }
 }
