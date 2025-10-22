@@ -1,4 +1,4 @@
-import logo from "@/assets/orel-logo.png";
+import logo from "@/assets/orel-logo.jpg";
 import { Input } from "@/components/ui/input";
 import { Search, X } from "lucide-react";
 import { useState } from "react";
@@ -35,10 +35,10 @@ export const Header = () => {
           >
             <Input
               type="text"
-              placeholder="Search positions..."
+              placeholder="Search Positions by Name"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-10 bg-card/50 backdrop-blur-sm border border-red-500 h-full text-white rounded-xl focus:shadow-glow w-full"
+              className="pl-10 pr-10 bg-card/50 backdrop-blur-sm border border-red-600 h-full text-white/60 rounded-xl focus:shadow-glow w-full"
             />
             <X
               size={20}

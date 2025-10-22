@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { VacancyCard, Vacancy } from "./VacancyCard";
 import { ApplicationModal } from "./ApplicationModal";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
 
 const mockVacancies: Vacancy[] = [
   {
@@ -11,13 +9,14 @@ const mockVacancies: Vacancy[] = [
     department: "Engineering",
     location: "Remote / Hybrid",
     type: "Full-time",
-    description: "We're looking for an experienced full-stack developer to join our core engineering team. You'll work on cutting-edge projects using modern technologies.",
+    description:
+      "We're looking for an experienced full-stack developer to join our core engineering team. You'll work on cutting-edge projects using modern technologies.",
     requirements: [
       "5+ years of experience with React and Node.js",
       "Strong understanding of system design and architecture",
       "Experience with cloud platforms (AWS, Azure, or GCP)",
-      "Excellent communication and teamwork skills"
-    ]
+      "Excellent communication and teamwork skills",
+    ],
   },
   {
     id: 2,
@@ -25,13 +24,14 @@ const mockVacancies: Vacancy[] = [
     department: "Design",
     location: "Remote",
     type: "Full-time",
-    description: "Join our design team to create beautiful and intuitive user experiences. You'll shape the visual identity and user flows of our products.",
+    description:
+      "Join our design team to create beautiful and intuitive user experiences. You'll shape the visual identity and user flows of our products.",
     requirements: [
       "3+ years of experience in UX/UI design",
       "Proficiency in Figma and modern design tools",
       "Strong portfolio showcasing digital products",
-      "Understanding of user research and testing methodologies"
-    ]
+      "Understanding of user research and testing methodologies",
+    ],
   },
   {
     id: 3,
@@ -39,13 +39,14 @@ const mockVacancies: Vacancy[] = [
     department: "Infrastructure",
     location: "Hybrid",
     type: "Full-time",
-    description: "Help us build and maintain robust infrastructure. You'll work with containerization, CI/CD pipelines, and cloud infrastructure.",
+    description:
+      "Help us build and maintain robust infrastructure. You'll work with containerization, CI/CD pipelines, and cloud infrastructure.",
     requirements: [
       "4+ years of DevOps experience",
       "Expertise in Docker, Kubernetes, and Terraform",
       "Experience with monitoring and observability tools",
-      "Strong scripting skills (Python, Bash, etc.)"
-    ]
+      "Strong scripting skills (Python, Bash, etc.)",
+    ],
   },
   {
     id: 4,
@@ -53,13 +54,14 @@ const mockVacancies: Vacancy[] = [
     department: "Product",
     location: "Remote / On-site",
     type: "Full-time",
-    description: "Lead product strategy and execution. You'll work closely with engineering and design teams to deliver exceptional products.",
+    description:
+      "Lead product strategy and execution. You'll work closely with engineering and design teams to deliver exceptional products.",
     requirements: [
       "3+ years of product management experience",
       "Strong analytical and problem-solving skills",
       "Experience with Agile methodologies",
-      "Excellent stakeholder management abilities"
-    ]
+      "Excellent stakeholder management abilities",
+    ],
   },
   {
     id: 5,
@@ -67,13 +69,14 @@ const mockVacancies: Vacancy[] = [
     department: "Data & Analytics",
     location: "Remote",
     type: "Full-time",
-    description: "Transform data into actionable insights. You'll build ML models and drive data-driven decision making across the organization.",
+    description:
+      "Transform data into actionable insights. You'll build ML models and drive data-driven decision making across the organization.",
     requirements: [
       "PhD or Master's in relevant field",
       "Strong programming skills in Python and SQL",
       "Experience with ML frameworks (TensorFlow, PyTorch)",
-      "Proven track record of deploying ML models to production"
-    ]
+      "Proven track record of deploying ML models to production",
+    ],
   },
   {
     id: 6,
@@ -81,22 +84,130 @@ const mockVacancies: Vacancy[] = [
     department: "Engineering",
     location: "Remote",
     type: "Full-time",
-    description: "Build stunning user interfaces with modern web technologies. You'll create responsive and performant web applications.",
+    description:
+      "Build stunning user interfaces with modern web technologies. You'll create responsive and performant web applications.",
     requirements: [
       "3+ years of experience with React and TypeScript",
       "Strong CSS and design system knowledge",
       "Experience with state management solutions",
-      "Passion for user experience and accessibility"
-    ]
-  }
+      "Passion for user experience and accessibility",
+    ],
+  },
+  {
+    id: 7,
+    title: "Backend Developer",
+    department: "Engineering",
+    location: "Remote / Hybrid",
+    type: "Full-time",
+    description:
+      "Develop scalable backend systems and APIs for our applications.",
+    requirements: [
+      "3+ years of experience with Node.js or Python",
+      "Experience with databases and API design",
+      "Knowledge of cloud deployment",
+    ],
+  },
+  {
+    id: 8,
+    title: "QA Engineer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    description: "Ensure high-quality releases through automated and manual testing.",
+    requirements: [
+      "2+ years of QA experience",
+      "Experience with automated testing tools",
+      "Attention to detail",
+    ],
+  },
+  {
+    id: 9,
+    title: "Marketing Specialist",
+    department: "Marketing",
+    location: "Remote",
+    type: "Full-time",
+    description: "Create marketing campaigns and content for digital channels.",
+    requirements: [
+      "2+ years of marketing experience",
+      "Strong communication skills",
+      "Experience with social media and SEO",
+    ],
+  },
+  {
+    id: 10,
+    title: "HR Manager",
+    department: "Human Resources",
+    location: "On-site",
+    type: "Full-time",
+    description: "Manage recruitment, onboarding, and employee engagement programs.",
+    requirements: [
+      "3+ years HR experience",
+      "Knowledge of labor laws",
+      "Excellent interpersonal skills",
+    ],
+  },
+  {
+    id: 11,
+    title: "Customer Success Manager",
+    department: "Support",
+    location: "Remote",
+    type: "Full-time",
+    description: "Ensure clients are happy and achieve their goals with our products.",
+    requirements: [
+      "2+ years in customer success",
+      "Strong communication skills",
+      "Problem-solving abilities",
+    ],
+  },
+  {
+    id: 12,
+    title: "Technical Writer",
+    department: "Content",
+    location: "Remote",
+    type: "Full-time",
+    description: "Write clear and engaging technical documentation for products.",
+    requirements: [
+      "3+ years experience in technical writing",
+      "Excellent writing skills",
+      "Ability to explain technical concepts clearly",
+    ],
+  },
+  {
+    id: 13,
+    title: "UI Developer",
+    department: "Design",
+    location: "Remote",
+    type: "Full-time",
+    description: "Create high-quality UI components and maintain design system.",
+    requirements: [
+      "2+ years experience with HTML/CSS/JS",
+      "Knowledge of React",
+      "Attention to detail",
+    ],
+  },
+  {
+    id: 14,
+    title: "Data Analyst",
+    department: "Data & Analytics",
+    location: "Remote",
+    type: "Full-time",
+    description: "Analyze business data and provide actionable insights.",
+    requirements: [
+      "2+ years of data analysis experience",
+      "Proficiency in Excel, SQL, or Python",
+      "Analytical mindset",
+    ],
+  },
 ];
+
+const ITEMS_PER_PAGE = 10;
 
 export const VerticalScrollVacancies = () => {
   const [selectedVacancy, setSelectedVacancy] = useState<Vacancy | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
+  const [currentPage, setCurrentPage] = useState(1);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const lastScrollY = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null); // ref to scroll to top
 
   const filteredVacancies = mockVacancies.filter(
     (vacancy) =>
@@ -105,36 +216,42 @@ export const VerticalScrollVacancies = () => {
       vacancy.location.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const totalPages = Math.ceil(filteredVacancies.length / ITEMS_PER_PAGE);
+
+  const paginatedVacancies = filteredVacancies.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  // Scroll to top of section on page change
   useEffect(() => {
+    if (sectionRef.current) {
+      sectionRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [currentPage]);
+
+  // Animate cards on scroll
+  useEffect(() => {
+    const animatedCards = new Set<number>();
+
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const id = parseInt(entry.target.getAttribute("data-id") || "0");
           const index = parseInt(entry.target.getAttribute("data-index") || "0");
-          const currentScrollY = window.scrollY;
-          const scrollingDown = currentScrollY > lastScrollY.current;
-          lastScrollY.current = currentScrollY;
 
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && !animatedCards.has(id)) {
+            animatedCards.add(id);
             const element = entry.target as HTMLElement;
-            
-            // Add visible class
-            setVisibleCards((prev) => new Set(prev).add(id));
-            
-            // Determine if card is on left (even) or right (odd) column
-            const isEvenIndex = index % 2 === 0;
-            
-            // Apply animation based on scroll direction and column position
+
             element.classList.remove("opacity-0");
-            if (scrollingDown) {
-              // Scrolling down: cards come from right
-              element.classList.remove("animate-slide-in-left");
-              element.classList.add("animate-slide-in-right");
-            } else {
-              // Scrolling up: cards come from left
-              element.classList.remove("animate-slide-in-right");
+            if (index % 2 === 0) {
               element.classList.add("animate-slide-in-left");
+            } else {
+              element.classList.add("animate-slide-in-right");
             }
+
+            observerRef.current?.unobserve(element);
           }
         });
       },
@@ -144,19 +261,16 @@ export const VerticalScrollVacancies = () => {
       }
     );
 
-    // Observe all vacancy cards
     const cards = document.querySelectorAll(".vacancy-item");
     cards.forEach((card) => observerRef.current?.observe(card));
 
-    return () => {
-      observerRef.current?.disconnect();
-    };
-  }, [filteredVacancies]);
+    return () => observerRef.current?.disconnect();
+  }, [paginatedVacancies]);
 
   return (
     <>
-      <section id="vacancies" className="relative py-32 bg-black min-h-screen">
-        {/* Background decoration */}
+      <section ref={sectionRef} id="vacancies" className="relative py-32 bg-black min-h-screen">
+        {/* Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
           <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
@@ -167,15 +281,16 @@ export const VerticalScrollVacancies = () => {
             <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-text bg-clip-text text-transparent animate-fade-in-scale">
               Open Positions
             </h2>
-            <p className="text-muted-foreground text-xl mb-12 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: "0.2s" }}>
+            <p
+              className="text-muted-foreground text-xl mb-12 max-w-2xl mx-auto animate-slide-up"
+              style={{ animationDelay: "0.2s" }}
+            >
               Discover opportunities that match your passion and expertise
             </p>
-            
           </div>
 
-          {/* Vacancy Grid - 2 cards per row */}
           <div className="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto">
-            {filteredVacancies.map((vacancy, index) => (
+            {paginatedVacancies.map((vacancy, index) => (
               <div
                 key={vacancy.id}
                 data-id={vacancy.id}
@@ -196,6 +311,39 @@ export const VerticalScrollVacancies = () => {
               <p className="text-muted-foreground text-xl">
                 No positions found matching your search.
               </p>
+            </div>
+          )}
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center mt-12 space-x-2">
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition"
+              >
+                Prev
+              </button>
+
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`px-4 py-2 rounded transition ${
+                    page === currentPage
+                      ? "bg-red-700 text-white"
+                      : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+
+              <button
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition"
+              >
+                Next
+              </button>
             </div>
           )}
         </div>

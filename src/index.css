@@ -28,10 +28,48 @@
 
   body {
     @apply bg-black text-white;
+    overflow-y: auto;
   }
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* 👇 Custom Scrollbar (hidden until scroll interaction) */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Track (background of scrollbar) */
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Scroll thumb */
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 75% 55%);
+    border-radius: 10px;
+    box-shadow: 0 0 6px hsl(0 75% 55% / 0.4);
+  }
+
+  /* Hover effect (glow) */
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(0 85% 65%);
+    box-shadow: 0 0 10px hsl(0 85% 65% / 0.6);
+  }
+
+  /* Hide scrollbar unless user interacts */
+  body::-webkit-scrollbar {
+    display: none; /* Default hidden */
+  }
+
+  body:hover::-webkit-scrollbar,
+  body:active::-webkit-scrollbar,
+  body:focus::-webkit-scrollbar {
+    display: block; /* Show on interaction */
   }
 }
 
@@ -55,13 +93,22 @@
   }
 
   @keyframes typing {
-    from { width: 0; }
-    to { width: 100%; }
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
   }
 
   @keyframes blinkCaret {
-    0%, 100% { border-color: transparent; }
-    50% { border-color: #facc15; }
+    0%,
+    100% {
+      border-color: transparent;
+    }
+    50% {
+      border-color: #facc15;
+    }
   }
 
   .animate-typing {
@@ -69,6 +116,7 @@
     white-space: nowrap;
     overflow: hidden;
     width: 0;
-    animation: typing 5s steps(100, end) forwards, blinkCaret 0.75s step-end infinite;
+    animation: typing 5s steps(100, end) forwards,
+      blinkCaret 0.75s step-end infinite;
   }
 }

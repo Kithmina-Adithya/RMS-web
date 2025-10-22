@@ -40,9 +40,9 @@ export const Hero = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setAnimate(false); // reset
-            setTimeout(() => setAnimate(true), 50); // trigger animations
+          if (entry.isIntersecting && !animate) {
+            setAnimate(true); // play animation once
+            observer.unobserve(entry.target); // stop observing after first trigger
           }
         });
       },
@@ -50,10 +50,8 @@ export const Hero = () => {
     );
 
     if (heroRef.current) observer.observe(heroRef.current);
-    return () => {
-      if (heroRef.current) observer.unobserve(heroRef.current);
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [animate]);
 
   return (
     <section
@@ -75,7 +73,7 @@ export const Hero = () => {
         <div className="flex flex-col items-center justify-center space-y-2 mb-6">
           <div className="overflow-hidden">
             <h1
-              className={`parallax-element text-[clamp(4rem,12vw,10rem)] font-black leading-none tracking-tighter text-foreground/10 ${
+              className={`parallax-element text-[clamp(4rem,12vw,10rem)] font-black leading-none tracking-tighter text-foreground/20 ${
                 animate ? "animate-text-reveal" : ""
               }`}
             >

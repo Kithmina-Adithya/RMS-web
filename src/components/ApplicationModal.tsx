@@ -142,17 +142,6 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="coverLetter">Cover Letter (Optional)</Label>
-            <Textarea
-              id="coverLetter"
-              value={formData.coverLetter}
-              onChange={(e) => setFormData({ ...formData, coverLetter: e.target.value })}
-              placeholder="Tell us why you're a great fit for this role..."
-              className="bg-secondary border-border min-h-[120px]"
-            />
-          </div>
-
-          <div className="space-y-2">
             <Label>CV / Resume (PDF) *</Label>
             <div
               onDragEnter={handleDrag}
