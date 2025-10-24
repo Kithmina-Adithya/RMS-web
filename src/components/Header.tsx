@@ -2,8 +2,13 @@ import logo from "@/assets/orel-logo.jpg";
 import { Input } from "@/components/ui/input";
 import { Search, X, User } from "lucide-react";
 import { useState } from "react";
+import SignIn from "./Signin";
 
-export const Header = () => {
+interface HeaderProps {
+  onShowSignIn: () => void;
+}
+
+export const Header = ({ onShowSignIn }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(
@@ -11,12 +16,7 @@ export const Header = () => {
   );
   const [showSignInModal, setShowSignInModal] = useState(false);
 
-  const handleSignIn = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSignedIn(true);
-    localStorage.setItem("isSignedIn", "true"); // persist sign in
-    setShowSignInModal(false);
-  };
+
 
   return (
     <>
@@ -66,8 +66,9 @@ export const Header = () => {
             {/* Conditional Sign In / User Icon */}
             {isSignedIn ? (
               <button
-                onClick={() => window.open("/user", "_blank")}
+                onClick={() => window.location.href = "/user"}
                 className="text-white p-2 rounded-full hover:bg-white/10 transition ml-6"
+                title="Go to User Account"
               >
                 <User size={26} />
               </button>
@@ -93,37 +94,14 @@ export const Header = () => {
             >
               <X size={24} />
             </button>
-
-            <h2 className="text-2xl font-bold text-center mb-6">Sign In</h2>
-            <form onSubmit={handleSignIn} className="space-y-4">
-              <input
-                type="email"
-                placeholder="Email Address"
-                required
-                className="w-full p-3 rounded-md bg-neutral-800 border border-neutral-700 focus:border-red-600 outline-none"
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                required
-                className="w-full p-3 rounded-md bg-neutral-800 border border-neutral-700 focus:border-red-600 outline-none"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 bg-red-600 hover:bg-red-700 rounded-md font-semibold transition"
-              >
-                Sign In
-              </button>
-              <p className="text-center text-sm text-neutral-400">
-                Don’t have an account?{" "}
-                <a
-                  href="/signup"
-                  className="text-red-500 hover:underline"
-                >
-                  Sign Up
-                </a>
-              </p>
-            </form>
+            <SignIn
+              isModal={true}
+              onSignIn={() => {
+                setIsSignedIn(true);
+                setShowSignInModal(false);
+              }}
+              onClose={() => setShowSignInModal(false)}
+            />
           </div>
         </div>
       )}

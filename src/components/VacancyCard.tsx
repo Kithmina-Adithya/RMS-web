@@ -19,6 +19,17 @@ interface VacancyCardProps {
 }
 
 export const VacancyCard = ({ vacancy, onApply }: VacancyCardProps) => {
+  const isSignedIn = !!localStorage.getItem("isSignedIn");
+
+  const handleApplyClick = () => {
+    if (!isSignedIn) {
+      // Show sign in modal - this will be handled by parent component
+      const event = new CustomEvent('showSignIn');
+      window.dispatchEvent(event);
+      return;
+    }
+    onApply(vacancy);
+  };
   return (
     <Card className="group relative p-8 bg-card/80 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-700 hover:shadow-intense h-full flex flex-col overflow-hidden hover:scale-[1.02] hover:-translate-y-2">
       {/* Animated background gradient on hover */}
@@ -65,7 +76,7 @@ export const VacancyCard = ({ vacancy, onApply }: VacancyCardProps) => {
       </div>
 
       <Button
-        onClick={() => onApply(vacancy)}
+        onClick={handleApplyClick}
         className="relative w-full bg-gradient-primary hover:shadow-glow transition-all duration-500 group-hover:scale-105 overflow-hidden"
       >
         <span className="relative z-10">Apply Now</span>

@@ -202,12 +202,23 @@ const mockVacancies: Vacancy[] = [
 
 const ITEMS_PER_PAGE = 10;
 
-export const VerticalScrollVacancies = () => {
+interface VerticalScrollVacanciesProps {
+  onShowSignIn: () => void;
+}
+
+export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacanciesProps) => {
   const [selectedVacancy, setSelectedVacancy] = useState<Vacancy | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const sectionRef = useRef<HTMLElement>(null); // ref to scroll to top
+
+  // Listen for custom event to show sign in modal
+  useEffect(() => {
+    const handleShowSignIn = () => onShowSignIn();
+    window.addEventListener('showSignIn', handleShowSignIn);
+    return () => window.removeEventListener('showSignIn', handleShowSignIn);
+  }, [onShowSignIn]);
 
   const filteredVacancies = mockVacancies.filter(
     (vacancy) =>

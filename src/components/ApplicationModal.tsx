@@ -101,45 +101,11 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
         <DialogHeader>
           <DialogTitle className="text-2xl text-foreground">Apply for {vacancy?.title}</DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Fill out the form below and upload your CV to apply for this position.
+            Upload your CV to apply for this position.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
-          <div className="space-y-2">
-            <Label htmlFor="name">Full Name *</Label>
-            <Input
-              id="name"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="bg-secondary border-border"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="email">Email *</Label>
-            <Input
-              id="email"
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="bg-secondary border-border"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="phone">Phone Number *</Label>
-            <Input
-              id="phone"
-              type="tel"
-              required
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="bg-secondary border-border"
-            />
-          </div>
 
           <div className="space-y-2">
             <Label>CV / Resume (PDF) *</Label>
