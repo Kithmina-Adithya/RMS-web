@@ -19,6 +19,9 @@ export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
     // Set signed in state
     localStorage.setItem("isSignedIn", "true");
 
+    // Dispatch custom event to update header
+    window.dispatchEvent(new CustomEvent('userSignedIn'));
+
     if (isModal && onSignIn) {
       onSignIn();
     } else {

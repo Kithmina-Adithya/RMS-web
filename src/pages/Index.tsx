@@ -19,7 +19,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header onShowSignIn={handleShowSignIn} />
-      <div className="pt-20 flex-grow">
+      <div className="pt-0 sm:pt-16 md:pt-20 lg:pt-24 xl:pt-28 flex-grow">
         <Hero />
         <VerticalScrollVacancies onShowSignIn={handleShowSignIn} />
       </div>

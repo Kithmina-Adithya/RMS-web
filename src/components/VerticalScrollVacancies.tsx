@@ -200,7 +200,7 @@ const mockVacancies: Vacancy[] = [
   },
 ];
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 12;
 
 interface VerticalScrollVacanciesProps {
   onShowSignIn: () => void;
@@ -280,27 +280,27 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
 
   return (
     <>
-      <section ref={sectionRef} id="vacancies" className="relative py-32 bg-black min-h-screen">
+      <section ref={sectionRef} id="vacancies" className="relative pt-8 sm:pt-12 md:pt-16 lg:pt-20 xl:pt-24 pb-16 sm:pb-24 md:pb-32 lg:pb-40 xl:pb-48 bg-black min-h-screen">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
           <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         </div>
 
-        <div className="relative container mx-auto px-6">
-          <div className="mb-20 text-center">
-            <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-text bg-clip-text text-transparent animate-fade-in-scale">
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24 text-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black mb-2 sm:mb-4 md:mb-6 lg:mb-8 xl:mb-10 bg-gradient-text bg-clip-text text-transparent animate-fade-in-scale">
               Open Positions
             </h2>
             <p
-              className="text-muted-foreground text-xl mb-12 max-w-2xl mx-auto animate-slide-up"
+              className="text-muted-foreground text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-4 sm:mb-6 md:mb-8 lg:mb-10 xl:mb-12 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto animate-slide-up"
               style={{ animationDelay: "0.2s" }}
             >
               Discover opportunities that match your passion and expertise
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-12 max-w-7xl mx-auto">
             {paginatedVacancies.map((vacancy, index) => (
               <div
                 key={vacancy.id}
@@ -312,7 +312,11 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
                   transitionDelay: `${(index % 2) * 100}ms`,
                 }}
               >
-                <VacancyCard vacancy={vacancy} onApply={setSelectedVacancy} />
+                <VacancyCard
+                  vacancy={vacancy}
+                  onApply={setSelectedVacancy}
+                  isNew={index < 3}
+                />
               </div>
             ))}
           </div>

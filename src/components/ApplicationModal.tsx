@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Upload, FileText, X } from "lucide-react";
+import { Upload, FileText, X, Loader2 } from "lucide-react";
 import { Vacancy } from "./VacancyCard";
 
 interface ApplicationModalProps {
@@ -29,6 +29,7 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
   });
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   const handleDrag = (e: React.DragEvent) => {
@@ -71,7 +72,7 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!cvFile) {
@@ -83,7 +84,11 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
       return;
     }
 
-    // Simulate application submission
+    setIsSubmitting(true);
+
+    // Simulate application submission with delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
     toast({
       title: "Application Submitted!",
       description: `Your application for ${vacancy?.title} has been received. We'll be in touch soon.`,
@@ -92,6 +97,7 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
     // Reset form
     setFormData({ name: "", email: "", phone: "", coverLetter: "" });
     setCvFile(null);
+    setIsSubmitting(false);
     onClose();
   };
 
@@ -162,8 +168,19 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" className="flex-1 bg-gradient-primary hover:shadow-glow">
-              Submit Application
+            <Button
+              type="submit"
+              className="flex-1 bg-gradient-primary hover:shadow-glow min-h-[44px]"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                "Submit Application"
+              )}
             </Button>
           </div>
         </form>

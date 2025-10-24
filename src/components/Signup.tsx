@@ -47,6 +47,9 @@ export default function SignUp() {
     // ✅ Mark user as signed in
     localStorage.setItem("isSignedIn", "true");
 
+    // Dispatch custom event to update header
+    window.dispatchEvent(new CustomEvent('userSignedIn'));
+
     // ✅ Redirect to home page
     navigate("/");
   };
