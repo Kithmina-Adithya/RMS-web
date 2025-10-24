@@ -1,9 +1,15 @@
+import { useEffect } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { VerticalScrollVacancies } from "@/components/VerticalScrollVacancies";
 import Footer from "@/components/Footer";
 
 const Index = () => {
+  // ✅ Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
@@ -11,7 +17,7 @@ const Index = () => {
         <Hero />
         <VerticalScrollVacancies />
       </div>
-      {/* ✅ Footer at the bottom */}
+      {/* ✅ Footer stays at the bottom */}
       <Footer />
     </div>
   );
