@@ -12,7 +12,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Header />
+      <Header isSignedIn={false} onShowSignIn={function (): void {
+        throw new Error("Function not implemented.");
+      } } />
       <div className="pt-20 flex-grow">
         <Hero />
         <VerticalScrollVacancies />
