@@ -28,7 +28,7 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
   return (
     <>
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black px-3 sm:px-4 md:px-6 py-3 sm:py-4 h-16 sm:h-18 md:h-20">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-black px-3 sm:px-4 md:px-6 py-3 sm:py-4 h-16 sm:h-18 md:h-20 rounded-bl-2xl rounded-br-2xl">
         <div className="flex items-center justify-between relative h-full w-full">
           {/* Logo + Title */}
           <div className="flex items-center gap-2 sm:gap-3">

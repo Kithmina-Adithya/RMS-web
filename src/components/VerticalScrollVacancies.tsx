@@ -292,7 +292,47 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
         </div>
 
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24 text-center">
+          {/* Headline - Takes up most of the screen */}
+          <div className="flex flex-col items-center justify-center flex-1 w-full space-y-8 sm:space-y-6 md:space-y-4 lg:space-y-0.5 mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24">
+            <div className="overflow-hidden w-full text-center">
+              <h1
+                className={`text-[clamp(2.5rem,8vw,10rem)] sm:text-[clamp(3rem,9vw,10rem)] md:text-[clamp(3.5rem,10vw,10rem)] lg:text-[clamp(4rem,12vw,10rem)] font-black leading-[1.1] sm:leading-[1] md:leading-[0.95] lg:leading-[0.9] tracking-tighter text-foreground/20 animate-text-reveal`}
+              >
+                WHO SAYS
+              </h1>
+            </div>
+
+            <div className="relative overflow-visible w-full text-center">
+              <div className="absolute inset-0 bg-red-900/40 blur-[60px] sm:blur-[90px] lg:blur-[120px] rounded-3xl scale-110" />
+              <h1
+                className={`relative text-[clamp(2.5rem,8vw,10rem)] sm:text-[clamp(3rem,9vw,10rem)] md:text-[clamp(3.5rem,10vw,10rem)] lg:text-[clamp(4rem,12vw,10rem)] font-black leading-[1.1] sm:leading-[1] md:leading-[0.95] lg:leading-[0.9] tracking-tighter bg-gradient-text bg-clip-text text-transparent animate-text-reveal`}
+                style={{ animationDelay: "0.2s" }}
+              >
+                OREL IT
+              </h1>
+            </div>
+
+            <div className="overflow-hidden w-full text-center">
+              <h1
+                className={`text-[clamp(2.5rem,8vw,10rem)] sm:text-[clamp(3rem,9vw,10rem)] md:text-[clamp(3.5rem,10vw,10rem)] lg:text-[clamp(4rem,12vw,10rem)] font-black leading-[1.1] sm:leading-[1] md:leading-[0.95] lg:leading-[0.9] tracking-tighter text-foreground/10 animate-text-reveal`}
+                style={{ animationDelay: "0.4s" }}
+              >
+                CAN'T BE
+              </h1>
+            </div>
+
+            <div className="overflow-hidden w-full text-center">
+              <h1
+                className={`text-[clamp(2.5rem,8vw,10rem)] sm:text-[clamp(3rem,9vw,10rem)] md:text-[clamp(3.5rem,10vw,10rem)] lg:text-[clamp(4rem,12vw,10rem)] font-black leading-[1.1] sm:leading-[1] md:leading-[0.95] lg:leading-[0.9] tracking-tighter bg-gradient-primary bg-clip-text text-transparent animate-text-reveal`}
+                style={{ animationDelay: "0.6s" }}
+              >
+                YOUR HOME
+              </h1>
+            </div>
+          </div>
+
+          {/* Subtext + Button - Fixed at bottom */}
+          <div className="flex flex-col items-center space-y-4 sm:space-y-6 pb-8 sm:pb-12 text-center max-w-full mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24">
             <p
               className="text-muted-foreground text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-8 sm:mb-10 md:mb-12 lg:mb-14 xl:mb-16 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto animate-slide-up"
               style={{ animationDelay: "0.2s" }}
