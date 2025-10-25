@@ -41,14 +41,37 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
           </div>
 
           {/* Desktop Search + User/Sign In (hidden on mobile when search is open) */}
-          <div className={`relative items-center h-full space-x-2 sm:space-x-3 md:space-x-4 transition-all duration-500 ${isSearchOpen ? 'hidden md:flex md:mr-64 lg:mr-80' : 'flex'}`}>
+          <div className="flex items-center h-full space-x-2 sm:space-x-3 md:space-x-4">
             {/* Search Button */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="text-white p-2 rounded-full hover:bg-white/10 transition touch-manipulation"
+              className={`text-white p-2 rounded-full hover:bg-white/10 transition touch-manipulation ${isSearchOpen ? 'hidden' : ''}`}
             >
               <Search size={20} className="sm:w-5 sm:h-5 md:w-6 md:h-6" />
             </button>
+
+            {/* Desktop Search Input - Only visible on md+ screens */}
+            <div
+              className={`hidden md:flex relative items-center h-10 lg:h-12 transition-all duration-500 ease-in-out
+                ${isSearchOpen ? "w-64 lg:w-80 opacity-100" : "w-0 opacity-0 overflow-hidden"}`}
+            >
+              <Input
+                type="text"
+                placeholder="Search Positions by Name"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 pr-10 bg-white/10 backdrop-blur-lg border border-white/30 shadow-lg h-full text-white/60 rounded-xl focus:bg-white/20 focus:border-white/50 focus:shadow-glow w-full"
+              />
+              <Search
+                size={20}
+                className="absolute left-2 text-white/60"
+              />
+              <X
+                size={20}
+                className="absolute right-2 cursor-pointer text-white hover:text-red-500 transition"
+                onClick={() => setIsSearchOpen(false)}
+              />
+            </div>
 
             {/* Conditional Sign In / User Icon */}
             {isSignedIn ? (
@@ -67,29 +90,6 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
                 Sign In
               </button>
             )}
-          </div>
-
-          {/* Desktop Search Input - Only visible on md+ screens */}
-          <div
-            className={`hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 items-center h-10 lg:h-12 transition-all duration-500 ease-in-out
-              ${isSearchOpen ? "w-64 lg:w-80 opacity-100" : "w-0 opacity-0 overflow-hidden"}`}
-          >
-            <Input
-              type="text"
-              placeholder="Search Positions by Name"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-10 bg-card/50 backdrop-blur-sm border border-red-600 h-full text-white/60 rounded-xl focus:shadow-glow w-full"
-            />
-            <X
-              size={20}
-              className="absolute right-2 cursor-pointer text-white hover:text-red-500 transition"
-              onClick={() => setIsSearchOpen(false)}
-            />
-            <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-white"
-              size={20}
-            />
           </div>
         </div>
       </header>
@@ -117,7 +117,7 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
-                className="pl-12 pr-4 py-6 bg-card/50 backdrop-blur-sm border border-red-600 text-white/60 rounded-xl focus:shadow-glow w-full text-base"
+                className="pl-12 pr-4 py-6 bg-white/10 backdrop-blur-lg border border-white/30 shadow-lg text-white/60 rounded-xl focus:bg-white/20 focus:border-white/50 focus:shadow-glow w-full text-base"
               />
               <Search
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-white"

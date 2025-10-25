@@ -33,7 +33,7 @@ export const VacancyCard = ({ vacancy, onApply, isNew = false }: VacancyCardProp
   };
 
   return (
-    <Card className="group relative p-4 sm:p-6 md:p-8 bg-card/80 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-700 hover:shadow-intense h-full flex flex-col overflow-hidden hover:scale-[1.02] hover:-translate-y-2">
+    <Card className="group relative p-4 sm:p-6 md:p-8 bg-card/50 backdrop-blur-sm border border-red-600 h-full flex flex-col overflow-hidden hover:scale-[1.02] hover:-translate-y-2">
       {/* Animated background gradient on hover */}
       <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-700" />
 

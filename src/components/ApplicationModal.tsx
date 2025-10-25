@@ -103,7 +103,7 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] bg-card border-border max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-[600px] bg-white/5 backdrop-blur-lg border border-white/10 max-h-[90vh] overflow-y-auto" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.6) 100%)' }}>
         <DialogHeader>
           <DialogTitle className="text-2xl text-foreground">Apply for {vacancy?.title}</DialogTitle>
           <DialogDescription className="text-muted-foreground">
