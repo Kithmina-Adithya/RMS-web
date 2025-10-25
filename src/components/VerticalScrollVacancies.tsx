@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { VacancyCard, Vacancy } from "./VacancyCard";
 import { ApplicationModal } from "./ApplicationModal";
+import { Button } from "@/components/ui/button";
+import { ArrowDown } from "lucide-react";
 
 const mockVacancies: Vacancy[] = [
   {
@@ -289,15 +291,23 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
 
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8 sm:mb-12 md:mb-16 lg:mb-20 xl:mb-24 text-center">
+            <p
+              className="text-muted-foreground text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-8 sm:mb-10 md:mb-12 lg:mb-14 xl:mb-16 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto animate-slide-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Join our team of innovators, creators, and visionaries.
+            </p>
+            <Button
+              onClick={() => document.getElementById("vacancies")?.scrollIntoView({ behavior: "smooth" })}
+              size="lg"
+              className="group bg-gradient-primary hover:shadow-intense transition-all duration-500 text-base sm:text-lg px-6 py-5 sm:px-8 sm:py-6 touch-manipulation mb-8 sm:mb-10 md:mb-12 lg:mb-14 xl:mb-16"
+            >
+              Explore Opportunities
+              <ArrowDown className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-y-1 transition-transform" />
+            </Button>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black mb-2 sm:mb-4 md:mb-6 lg:mb-8 xl:mb-10 bg-gradient-text bg-clip-text text-transparent animate-fade-in-scale">
               Open Positions
             </h2>
-            <p
-              className="text-muted-foreground text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-4 sm:mb-6 md:mb-8 lg:mb-10 xl:mb-12 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto animate-slide-up"
-              style={{ animationDelay: "0.2s" }}
-            >
-              Discover opportunities that match your passion and expertise
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-12 max-w-7xl mx-auto">

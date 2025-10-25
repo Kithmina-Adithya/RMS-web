@@ -12,10 +12,10 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(
-    !!localStorage.getItem("isSignedIn") // persist across refresh
+    !!localStorage.getItem("isSignedIn")
   );
+  const [showSignInModal, setShowSignInModal] = useState(false);
 
-  // Listen for sign in events
   useEffect(() => {
     const handleSignIn = () => {
       setIsSignedIn(true);
@@ -24,83 +24,124 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
     window.addEventListener('userSignedIn', handleSignIn);
     return () => window.removeEventListener('userSignedIn', handleSignIn);
   }, []);
-  const [showSignInModal, setShowSignInModal] = useState(false);
-
-
 
   return (
     <>
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 py-2 sm:py-3 md:py-4 h-12 sm:h-14 md:h-16 lg:h-18 xl:h-20">
-        <div className="flex items-center justify-between relative h-full w-full max-w-7xl mx-auto">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-black px-3 sm:px-4 md:px-6 py-3 sm:py-4 h-16 sm:h-18 md:h-20">
+        <div className="flex items-center justify-between relative h-full w-full">
           {/* Logo + Title */}
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
-            <img src={logo} alt="OREL IT Logo" className="h-5 sm:h-6 md:h-8 lg:h-10 xl:h-12 w-16 sm:w-20 md:w-28 lg:w-36 xl:w-44" />
-            <h1 className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-white">Careers</h1>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <img 
+              src={logo} 
+              alt="OREL IT Logo" 
+              className="h-8 w-28 sm:h-9 sm:w-32 md:h-10 md:w-36" 
+            />
+            <h1 className="text-base sm:text-lg md:text-xl text-white">Careers</h1>
           </div>
 
-          {/* Search + User/Sign In */}
-          <div className="relative flex items-center h-full space-x-0.5 sm:space-x-1 md:space-x-2 lg:space-x-4">
-            {!isSearchOpen && (
-              <button
-                onClick={() => setIsSearchOpen(true)}
-                className="text-white p-1 sm:p-1.5 md:p-2 rounded-full hover:bg-white/10 transition"
-              >
-                <Search size={16} className="sm:w-[18px] sm:h-[18px] md:w-5 md:h-5 lg:w-6 lg:h-6" />
-              </button>
-            )}
-
-            {/* Search Input */}
-            <div
-              className={`absolute right-10 sm:right-12 md:right-16 lg:right-20 xl:right-24 top-1/2 -translate-y-1/2 flex items-center h-6 sm:h-8 md:h-10 lg:h-12 transition-all duration-500 ease-in-out
-                ${isSearchOpen ? "w-32 sm:w-48 md:w-64 lg:w-72 xl:w-80 opacity-100" : "w-0 opacity-0 overflow-hidden"}`}
+          {/* Desktop Search + User/Sign In (hidden on mobile when search is open) */}
+          <div className={`relative items-center h-full space-x-2 sm:space-x-3 md:space-x-4 transition-all duration-500 ${isSearchOpen ? 'hidden md:flex md:mr-64 lg:mr-80' : 'flex'}`}>
+            {/* Search Button */}
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              className="text-white p-2 rounded-full hover:bg-white/10 transition touch-manipulation"
             >
-              <Input
-                type="text"
-                placeholder="Search Positions by Name"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-4 sm:pl-6 md:pl-8 lg:pl-10 pr-4 sm:pr-6 md:pr-8 lg:pr-10 bg-card/50 backdrop-blur-sm border border-red-600 h-full text-white/60 rounded-xl focus:shadow-glow w-full text-xs sm:text-xs md:text-sm lg:text-base"
-              />
-              <X
-                size={12}
-                className="absolute right-1 sm:right-1.5 md:right-2 cursor-pointer text-white sm:w-3 sm:h-3 md:w-4 md:h-4 lg:w-5 lg:h-5"
-                onClick={() => setIsSearchOpen(false)}
-              />
-              <Search
-                className="absolute left-1 sm:left-1.5 md:left-2 lg:left-3 top-1/2 -translate-y-1/2 text-white"
-                size={12}
-              />
-            </div>
+              <Search size={20} className="sm:w-5 sm:h-5 md:w-6 md:h-6" />
+            </button>
 
             {/* Conditional Sign In / User Icon */}
             {isSignedIn ? (
               <button
                 onClick={() => window.location.href = "/user"}
-                className="text-white p-1 sm:p-1.5 md:p-2 rounded-full hover:bg-white/10 transition ml-1 sm:ml-2 md:ml-4 lg:ml-6"
+                className="text-white p-2 rounded-full hover:bg-white/10 transition touch-manipulation"
                 title="Go to User Account"
               >
-                <User size={16} className="sm:w-[18px] sm:h-[18px] md:w-5 md:h-5 lg:w-[26px] lg:h-[26px]" />
+                <User size={22} className="sm:w-6 sm:h-6 md:w-7 md:h-7" />
               </button>
             ) : (
               <button
                 onClick={() => setShowSignInModal(true)}
-                className="ml-1 sm:ml-2 md:ml-4 lg:ml-6 px-1.5 sm:px-2 md:px-3 lg:px-5 py-0.5 sm:py-1 md:py-1.5 lg:py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition font-semibold text-xs sm:text-xs md:text-sm lg:text-base"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition font-semibold text-sm sm:text-base touch-manipulation"
               >
                 Sign In
               </button>
             )}
           </div>
+
+          {/* Desktop Search Input - Only visible on md+ screens */}
+          <div
+            className={`hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 items-center h-10 lg:h-12 transition-all duration-500 ease-in-out
+              ${isSearchOpen ? "w-64 lg:w-80 opacity-100" : "w-0 opacity-0 overflow-hidden"}`}
+          >
+            <Input
+              type="text"
+              placeholder="Search Positions by Name"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 pr-10 bg-card/50 backdrop-blur-sm border border-red-600 h-full text-white/60 rounded-xl focus:shadow-glow w-full"
+            />
+            <X
+              size={20}
+              className="absolute right-2 cursor-pointer text-white hover:text-red-500 transition"
+              onClick={() => setIsSearchOpen(false)}
+            />
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-white"
+              size={20}
+            />
+          </div>
         </div>
       </header>
 
+      {/* Mobile Search Overlay - Full screen on mobile/tablet */}
+      {isSearchOpen && (
+        <div className="md:hidden fixed inset-0 bg-black z-[60] flex flex-col">
+          {/* Mobile Search Header */}
+          <div className="flex items-center justify-between p-4 border-b border-white/10">
+            <h2 className="text-white text-lg font-semibold">Search Positions</h2>
+            <button
+              onClick={() => setIsSearchOpen(false)}
+              className="text-white p-2 rounded-full hover:bg-white/10 transition"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          {/* Mobile Search Input */}
+          <div className="p-4">
+            <div className="relative">
+              <Input
+                type="text"
+                placeholder="Search Positions by Name"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+                className="pl-12 pr-4 py-6 bg-card/50 backdrop-blur-sm border border-red-600 text-white/60 rounded-xl focus:shadow-glow w-full text-base"
+              />
+              <Search
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white"
+                size={20}
+              />
+            </div>
+
+            {/* Search Results or Empty State */}
+            {searchQuery && (
+              <div className="mt-4 text-white/60 text-sm">
+                Searching for "{searchQuery}"...
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Sign In Modal */}
       {showSignInModal && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[60]">
-          <div className="bg-neutral-900 p-8 rounded-2xl shadow-lg w-full max-w-md text-white relative">
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[70] p-4">
+          <div className="bg-neutral-900 p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md text-white relative">
             <button
               onClick={() => setShowSignInModal(false)}
-              className="absolute top-3 right-3 text-white hover:text-red-500"
+              className="absolute top-3 right-3 text-white hover:text-red-500 transition"
             >
               <X size={24} />
             </button>
