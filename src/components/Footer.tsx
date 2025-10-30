@@ -112,7 +112,7 @@ export default function Footer() {
                   href="mailto:sales@orelit.com"
                   className="hover:text-red-600 transition-colors"
                 >
-                  sales@orelit.com
+                  careers@orelit.com
                 </a>
               </p>
               <p>
