@@ -1,8 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Header } from "./Header";
+import video from "@/assets/orel-video.mp4";
 
-export const Hero = () => {
+interface HeroProps {
+  onShowSignIn: () => void;
+}
+
+export const Hero = ({ onShowSignIn }: HeroProps) => {
   const heroRef = useRef<HTMLDivElement>(null);
   const [animate, setAnimate] = useState(false);
 
@@ -56,27 +62,33 @@ export const Hero = () => {
   return (
     <section
       ref={heroRef}
-      className="relative flex flex-col items-center justify-center h-screen bg-black overflow-hidden"
+      className="relative flex flex-col items-center justify-center h-[35vh] sm:h-screen bg-black"
     >
       {/* Video Background */}
-      <video
-        src="/src/assets/orel-video.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        title="Background Video"
-      ></video>
-
-      {/* Overlay to ensure text is readable */}
-      <div className="absolute inset-0 bg-black/20 z-5"></div>
-
-      {/* Animated background blobs - responsive sizes */}
-      <div className="absolute inset-0 overflow-hidden will-change-transform z-10">
+      <div className="absolute top-0 left-0 w-full h-full">
+        <video
+          src={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover object-center z-0"
+          title="Background Video"
+        ></video>
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 md:px-8 flex flex-col items-center justify-center h-screen">
+      {/* Overlay */}
+      <div className="absolute top-0 left-0 w-full h-full bg-black/20 z-5"></div>
+
+      {/* Header on mobile */}
+      <div className="absolute bottom-0 left-0 right-0 md:hidden z-20">
+        <Header onShowSignIn={onShowSignIn} />
+      </div>
+
+      {/* Hero content wrapper */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 md:px-8 flex flex-col items-center justify-center h-full">
+        {/* Invisible placeholder to ensure video visibility */}
+        <div className="opacity-0">Placeholder</div>
       </div>
 
       <style>{`
@@ -92,7 +104,6 @@ export const Hero = () => {
           animation: typing 5s steps(100, end) forwards;
         }
 
-        /* Ensure touch targets are accessible on mobile */
         @media (max-width: 640px) {
           .touch-manipulation {
             min-height: 44px;

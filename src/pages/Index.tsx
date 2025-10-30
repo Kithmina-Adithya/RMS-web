@@ -18,10 +18,17 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Header onShowSignIn={handleShowSignIn} />
-      <div className="flex-grow">
-        <Hero />
-        <VerticalScrollVacancies onShowSignIn={handleShowSignIn} />
+      {/* Header hidden on mobile, shown in Hero */}
+      <div className="hidden md:block">
+        <Header onShowSignIn={handleShowSignIn} />
+      </div>
+      <div className="flex-grow flex flex-col">
+        <div className="order-1 sm:order-1">
+          <Hero onShowSignIn={handleShowSignIn} />
+        </div>
+        <div className="order-2 sm:order-2 md:mt-0">
+          <VerticalScrollVacancies onShowSignIn={handleShowSignIn} />
+        </div>
       </div>
       {/* ✅ Footer stays at the bottom */}
       <Footer />
