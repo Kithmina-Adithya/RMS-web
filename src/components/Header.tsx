@@ -1,4 +1,4 @@
-import logo from "@/assets/orel-logo.jpg";
+import logo from "@/assets/orel-logo.png";
 import { Input } from "@/components/ui/input";
 import { Search, X, User } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -15,20 +15,29 @@ export const Header = ({ onShowSignIn }: HeaderProps) => {
     !!localStorage.getItem("isSignedIn")
   );
   const [showSignInModal, setShowSignInModal] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   useEffect(() => {
     const handleSignIn = () => {
       setIsSignedIn(true);
     };
 
+    const handleScroll = () => {
+      setIsAtTop(window.scrollY === 0);
+    };
+
     window.addEventListener('userSignedIn', handleSignIn);
-    return () => window.removeEventListener('userSignedIn', handleSignIn);
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('userSignedIn', handleSignIn);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
     <>
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black px-3 sm:px-4 md:px-6 py-3 sm:py-4 h-16 sm:h-18 md:h-20 rounded-bl-2xl rounded-br-2xl">
+      <header className={`fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 md:px-6 py-3 sm:py-4 h-16 sm:h-18 md:h-20 rounded-bl-2xl rounded-br-2xl transition-all duration-300 ${isAtTop ? 'bg-transparent' : 'bg-black'}`}>
         <div className="flex items-center justify-between relative h-full w-full">
           {/* Logo + Title */}
           <div className="flex items-center gap-2 sm:gap-3">

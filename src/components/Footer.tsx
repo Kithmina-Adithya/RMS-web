@@ -1,6 +1,6 @@
 import React from "react";
 import { Linkedin, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import logo from "@/assets/orel-logo.jpg"; // ✅ Import your logo image
+import logo from "@/assets/orel-logo.png"; // ✅ Import your logo image
 
 export default function Footer() {
   return (
