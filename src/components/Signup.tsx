@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "@/components/ui/use-toast";
+import { authService } from "@/services/auth";
 
 interface FormData {
   name: string;
@@ -12,6 +14,7 @@ interface FormData {
 
 export default function SignUp() {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -20,6 +23,7 @@ export default function SignUp() {
     confirmPassword: "",
     agreed: false,
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -29,29 +33,59 @@ export default function SignUp() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!formData.agreed) {
-      alert("You must agree to the terms and conditions.");
+      toast({
+        title: "Agreement Required",
+        description: "You must agree to the terms and conditions.",
+        variant: "destructive",
+      });
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
+      toast({
+        title: "Password Mismatch",
+        description: "Passwords do not match.",
+        variant: "destructive",
+      });
       return;
     }
 
-    console.log("User signed up:", formData);
+    setIsLoading(true);
 
-    // ✅ Mark user as signed in
-    localStorage.setItem("isSignedIn", "true");
+    try {
+      const data = await authService.signup(formData.name, formData.email, formData.phone, formData.password);
 
-    // Dispatch custom event to update header
-    window.dispatchEvent(new CustomEvent('userSignedIn'));
+      if (data.success) {
+        // Dispatch custom event to update header
+        window.dispatchEvent(new CustomEvent('userSignedIn'));
 
-    // ✅ Redirect to home page
-    navigate("/");
+        toast({
+          title: "Registration Successful",
+          description: data.message,
+        });
+
+        navigate("/");
+      } else {
+        toast({
+          title: "Registration Failed",
+          description: data.message || "An error occurred during registration",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      toast({
+        title: "Error",
+        description: "An error occurred during registration. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -125,9 +159,10 @@ export default function SignUp() {
 
         <button
           type="submit"
-          className="w-full py-3 bg-red-600 hover:bg-red-700 rounded-md font-semibold transition"
+          disabled={isLoading}
+          className="w-full py-3 bg-red-600 hover:bg-red-700 rounded-md font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Sign Up
+          {isLoading ? "Signing Up..." : "Sign Up"}
         </button>
 
         <p className="text-center text-sm text-neutral-400">

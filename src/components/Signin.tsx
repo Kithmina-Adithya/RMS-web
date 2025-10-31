@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "@/components/ui/use-toast";
+import { authService } from "@/services/auth";
 
 interface SignInProps {
   isModal?: boolean;
@@ -9,24 +11,48 @@ interface SignInProps {
 
 export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Sign In Data:", { email, password });
+    setIsLoading(true);
 
-    // Set signed in state
-    localStorage.setItem("isSignedIn", "true");
+    try {
+      const data = await authService.login(email, password);
 
-    // Dispatch custom event to update header
-    window.dispatchEvent(new CustomEvent('userSignedIn'));
+      if (data.success) {
+        // Dispatch custom event to update header
+        window.dispatchEvent(new CustomEvent('userSignedIn'));
 
-    if (isModal && onSignIn) {
-      onSignIn();
-    } else {
-      alert("Sign In Successful!");
-      navigate("/");
+        toast({
+          title: "Login Successful",
+          description: data.message,
+        });
+
+        if (isModal && onSignIn) {
+          onSignIn();
+        } else {
+          navigate("/");
+        }
+      } else {
+        toast({
+          title: "Login Failed",
+          description: data.message || "Invalid credentials",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      toast({
+        title: "Error",
+        description: "An error occurred during login. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -54,9 +80,10 @@ export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
 
       <button
         type="submit"
-        className="w-full py-3 bg-red-600 hover:bg-red-700 rounded-md font-semibold transition"
+        disabled={isLoading}
+        className="w-full py-3 bg-red-600 hover:bg-red-700 rounded-md font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Sign In
+        {isLoading ? "Signing In..." : "Sign In"}
       </button>
 
       <p className="text-center text-sm text-neutral-400 mt-3">
