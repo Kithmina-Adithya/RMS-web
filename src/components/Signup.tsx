@@ -79,8 +79,8 @@ export default function SignUp() {
     } catch (error) {
       console.error("Signup error:", error);
       toast({
-        title: "Error",
-        description: "An error occurred during registration. Please try again.",
+        title: "Registration Failed",
+        description: error.message || "An error occurred during registration. Please try again.",
         variant: "destructive",
       });
     } finally {

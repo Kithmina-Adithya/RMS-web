@@ -14,7 +14,7 @@ export const authService = {
       // Store user data and token after successful login
       if (response.data.success && response.data.data) {
         const { token, candidate } = response.data.data;
-        localStorage.setItem('token', token);
+        localStorage.setItem('authToken', token);
         localStorage.setItem('candidate', JSON.stringify(candidate));
         localStorage.setItem('isSignedIn', 'true');
       }
@@ -22,6 +22,10 @@ export const authService = {
       return response.data;
     } catch (error) {
       console.error('Login error:', error);
+      // Extract backend error message if available
+      if (error.response && error.response.data && error.response.data.message) {
+        throw new Error(error.response.data.message);
+      }
       throw error;
     }
   },
@@ -41,7 +45,7 @@ export const authService = {
       // Store user data and token after successful signup
       if (response.data.success && response.data.data) {
         const { token, candidate } = response.data.data;
-        localStorage.setItem('token', token);
+        localStorage.setItem('authToken', token);
         localStorage.setItem('candidate', JSON.stringify(candidate));
         localStorage.setItem('isSignedIn', 'true');
       }
@@ -49,19 +53,23 @@ export const authService = {
       return response.data;
     } catch (error) {
       console.error('Signup error:', error);
+      // Extract backend error message if available
+      if (error.response && error.response.data && error.response.data.message) {
+        throw new Error(error.response.data.message);
+      }
       throw error;
     }
   },
 
   // Logout function
   logout: () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem('authToken');
     localStorage.removeItem('candidate');
     localStorage.removeItem('isSignedIn');
     window.location.href = '/';
   },
 
-  getToken: () => localStorage.getItem("token"),
+  getToken: () => localStorage.getItem("authToken"),
 
   // Get current user
   getCurrentUser: () => {
@@ -71,6 +79,6 @@ export const authService = {
 
   // Check if user is authenticated
   isAuthenticated: () => {
-    return !!localStorage.getItem('token');
+    return !!localStorage.getItem('authToken');
   },
 };

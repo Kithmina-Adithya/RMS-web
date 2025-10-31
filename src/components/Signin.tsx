@@ -47,11 +47,11 @@ export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
     } catch (error) {
       console.error("Login error:", error);
       toast({
-        title: "Error",
-        description: "An error occurred during login. Please try again.",
+        title: "Login Failed",
+        description: error.message || "An error occurred during login. Please try again.",
         variant: "destructive",
       });
-    } finally {
+    }
       setIsLoading(false);
     }
   };

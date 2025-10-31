@@ -11,10 +11,12 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    // Add auth token to requests if available
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    // Add auth token to requests if available, but skip for public endpoints
+    if (!config.url?.includes('/public/')) {
+      const token = localStorage.getItem("authToken");
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },
@@ -29,7 +31,7 @@ api.interceptors.response.use(
   (error) => {
     // Handle token expiration
     if (error.response?.status === 401) {
-      localStorage.removeItem("token");
+      localStorage.removeItem("authToken");
       localStorage.removeItem("candidate");
       localStorage.removeItem("isSignedIn");
       //window.location.href = '/signin';
