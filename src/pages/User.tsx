@@ -4,12 +4,14 @@ import { User as UserIcon, LogOut, Home } from "lucide-react";
 import { ApplicationCard, Application } from "@/components/ApplicationCard";
 import { Header } from "@/components/Header";
 import Footer from "@/components/Footer";
+import { authService } from "@/services/auth";
 
 const User = () => {
   const navigate = useNavigate();
 
-  // Mock user data - in real app this would come from API/context
-  const userName = "John Doe"; // This should come from user context/API
+  // Get user data from localStorage (stored during login)
+  const user = authService.getCurrentUser();
+  const userName = user ? user.name : "User";
 
   // Mock applications data - in real app this would come from API
   const applications: Application[] = [

@@ -77,6 +77,17 @@ export const authService = {
     return candidate ? JSON.parse(candidate) : null;
   },
 
+  // Fetch current user from API
+  fetchCurrentUser: async () => {
+    try {
+      const response = await api.get('/candidates/profile');
+      return response.data.data;
+    } catch (error) {
+      console.error('Error fetching user:', error);
+      return null;
+    }
+  },
+
   // Check if user is authenticated
   isAuthenticated: () => {
     return !!localStorage.getItem('authToken');

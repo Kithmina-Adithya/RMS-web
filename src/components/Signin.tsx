@@ -9,7 +9,7 @@ interface SignInProps {
   onClose?: () => void;
 }
 
-export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
+function SignIn({ isModal = false, onSignIn, onClose }: SignInProps) {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [email, setEmail] = useState("");
@@ -52,8 +52,8 @@ export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
         variant: "destructive",
       });
     }
-      setIsLoading(false);
-    }
+
+    setIsLoading(false);
   };
 
   const formContent = (
@@ -106,6 +106,6 @@ export const SignIn = ({ isModal = false, onSignIn, onClose }: SignInProps) => {
       </div>
     </div>
   );
-};
+}
 
 export default SignIn;
