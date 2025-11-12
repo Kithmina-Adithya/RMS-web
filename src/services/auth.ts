@@ -4,6 +4,7 @@ export const authService = {
   // Login function
   login: async (email: string, password: string) => {
     try {
+      console.log('Attempting login for:', email);  
       const response = await api.post('/public/candidates/login', {
         email,
         password,

@@ -6,7 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import User from "./pages/User";
 import NotFound from "./pages/NotFound";
-import SignUp  from "./components/Signup";
+import FullDetails from "./pages/FullDetails";
+import SignUp from "./components/Signup";
 import SignIn from "./components/Signin";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="/user" element={<User />} />
+          <Route path="/vacancy/:id" element={<FullDetails />} />
           <Route path="/Signup" element={<SignUp />} />
           <Route path="/Signin" element={<SignIn />} />
           <Route path="*" element={<NotFound />} />

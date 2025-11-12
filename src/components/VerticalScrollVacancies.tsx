@@ -1,206 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { VacancyCard, Vacancy } from "./VacancyCard";
-import { ApplicationModal } from "./ApplicationModal";
+import { VacancyCard } from "./VacancyCard";
 import { Button } from "@/components/ui/button";
-import { ArrowDown } from "lucide-react";
-
-const mockVacancies: Vacancy[] = [
-  {
-    id: 1,
-    title: "Senior Full Stack Developer",
-    department: "Engineering",
-    location: "Remote / Hybrid",
-    type: "Full-time",
-    description:
-      "We're looking for an experienced full-stack developer to join our core engineering team. You'll work on cutting-edge projects using modern technologies.",
-    requirements: [
-      "5+ years of experience with React and Node.js",
-      "Strong understanding of system design and architecture",
-      "Experience with cloud platforms (AWS, Azure, or GCP)",
-      "Excellent communication and teamwork skills",
-    ],
-  },
-  {
-    id: 2,
-    title: "UX/UI Designer",
-    department: "Design",
-    location: "Remote",
-    type: "Full-time",
-    description:
-      "Join our design team to create beautiful and intuitive user experiences. You'll shape the visual identity and user flows of our products.",
-    requirements: [
-      "3+ years of experience in UX/UI design",
-      "Proficiency in Figma and modern design tools",
-      "Strong portfolio showcasing digital products",
-      "Understanding of user research and testing methodologies",
-    ],
-  },
-  {
-    id: 3,
-    title: "DevOps Engineer",
-    department: "Infrastructure",
-    location: "Hybrid",
-    type: "Full-time",
-    description:
-      "Help us build and maintain robust infrastructure. You'll work with containerization, CI/CD pipelines, and cloud infrastructure.",
-    requirements: [
-      "4+ years of DevOps experience",
-      "Expertise in Docker, Kubernetes, and Terraform",
-      "Experience with monitoring and observability tools",
-      "Strong scripting skills (Python, Bash, etc.)",
-    ],
-  },
-  {
-    id: 4,
-    title: "Product Manager",
-    department: "Product",
-    location: "Remote / On-site",
-    type: "Full-time",
-    description:
-      "Lead product strategy and execution. You'll work closely with engineering and design teams to deliver exceptional products.",
-    requirements: [
-      "3+ years of product management experience",
-      "Strong analytical and problem-solving skills",
-      "Experience with Agile methodologies",
-      "Excellent stakeholder management abilities",
-    ],
-  },
-  {
-    id: 5,
-    title: "Data Scientist",
-    department: "Data & Analytics",
-    location: "Remote",
-    type: "Full-time",
-    description:
-      "Transform data into actionable insights. You'll build ML models and drive data-driven decision making across the organization.",
-    requirements: [
-      "PhD or Master's in relevant field",
-      "Strong programming skills in Python and SQL",
-      "Experience with ML frameworks (TensorFlow, PyTorch)",
-      "Proven track record of deploying ML models to production",
-    ],
-  },
-  {
-    id: 6,
-    title: "Frontend Developer",
-    department: "Engineering",
-    location: "Remote",
-    type: "Full-time",
-    description:
-      "Build stunning user interfaces with modern web technologies. You'll create responsive and performant web applications.",
-    requirements: [
-      "3+ years of experience with React and TypeScript",
-      "Strong CSS and design system knowledge",
-      "Experience with state management solutions",
-      "Passion for user experience and accessibility",
-    ],
-  },
-  {
-    id: 7,
-    title: "Backend Developer",
-    department: "Engineering",
-    location: "Remote / Hybrid",
-    type: "Full-time",
-    description:
-      "Develop scalable backend systems and APIs for our applications.",
-    requirements: [
-      "3+ years of experience with Node.js or Python",
-      "Experience with databases and API design",
-      "Knowledge of cloud deployment",
-    ],
-  },
-  {
-    id: 8,
-    title: "QA Engineer",
-    department: "Engineering",
-    location: "Remote",
-    type: "Full-time",
-    description: "Ensure high-quality releases through automated and manual testing.",
-    requirements: [
-      "2+ years of QA experience",
-      "Experience with automated testing tools",
-      "Attention to detail",
-    ],
-  },
-  {
-    id: 9,
-    title: "Marketing Specialist",
-    department: "Marketing",
-    location: "Remote",
-    type: "Full-time",
-    description: "Create marketing campaigns and content for digital channels.",
-    requirements: [
-      "2+ years of marketing experience",
-      "Strong communication skills",
-      "Experience with social media and SEO",
-    ],
-  },
-  {
-    id: 10,
-    title: "HR Manager",
-    department: "Human Resources",
-    location: "On-site",
-    type: "Full-time",
-    description: "Manage recruitment, onboarding, and employee engagement programs.",
-    requirements: [
-      "3+ years HR experience",
-      "Knowledge of labor laws",
-      "Excellent interpersonal skills",
-    ],
-  },
-  {
-    id: 11,
-    title: "Customer Success Manager",
-    department: "Support",
-    location: "Remote",
-    type: "Full-time",
-    description: "Ensure clients are happy and achieve their goals with our products.",
-    requirements: [
-      "2+ years in customer success",
-      "Strong communication skills",
-      "Problem-solving abilities",
-    ],
-  },
-  {
-    id: 12,
-    title: "Technical Writer",
-    department: "Content",
-    location: "Remote",
-    type: "Full-time",
-    description: "Write clear and engaging technical documentation for products.",
-    requirements: [
-      "3+ years experience in technical writing",
-      "Excellent writing skills",
-      "Ability to explain technical concepts clearly",
-    ],
-  },
-  {
-    id: 13,
-    title: "UI Developer",
-    department: "Design",
-    location: "Remote",
-    type: "Full-time",
-    description: "Create high-quality UI components and maintain design system.",
-    requirements: [
-      "2+ years experience with HTML/CSS/JS",
-      "Knowledge of React",
-      "Attention to detail",
-    ],
-  },
-  {
-    id: 14,
-    title: "Data Analyst",
-    department: "Data & Analytics",
-    location: "Remote",
-    type: "Full-time",
-    description: "Analyze business data and provide actionable insights.",
-    requirements: [
-      "2+ years of data analysis experience",
-      "Proficiency in Excel, SQL, or Python",
-      "Analytical mindset",
-    ],
-  },
-];
+import { ArrowDown, Loader2 } from "lucide-react";
+import { vacancyService, Vacancy } from "@/services/vacancy";
+import { useToast } from "@/components/ui/use-toast";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -209,11 +12,38 @@ interface VerticalScrollVacanciesProps {
 }
 
 export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacanciesProps) => {
-  const [selectedVacancy, setSelectedVacancy] = useState<Vacancy | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [vacancies, setVacancies] = useState<Vacancy[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const sectionRef = useRef<HTMLElement>(null); // ref to scroll to top
+  const sectionRef = useRef<HTMLElement>(null);
+  const { toast } = useToast();
+
+  // Fetch vacancies from API
+  useEffect(() => {
+    const fetchVacancies = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await vacancyService.getVacancies();
+        setVacancies(data);
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to fetch vacancies';
+        setError(errorMessage);
+        toast({
+          title: "Error",
+          description: errorMessage,
+          variant: "destructive",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVacancies();
+  }, [toast]);
 
   // Listen for custom event to show sign in modal
   useEffect(() => {
@@ -222,7 +52,7 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
     return () => window.removeEventListener('showSignIn', handleShowSignIn);
   }, [onShowSignIn]);
 
-  const filteredVacancies = mockVacancies.filter(
+  const filteredVacancies = vacancies.filter(
     (vacancy) =>
       vacancy.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       vacancy.department.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -352,33 +182,59 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-12 max-w-7xl mx-auto">
-            {paginatedVacancies.map((vacancy, index) => (
-              <div
-                key={vacancy.id}
-                data-id={vacancy.id}
-                data-index={index}
-                className="vacancy-item opacity-0 transition-all duration-500"
-                style={{
-                  minHeight: "500px",
-                  transitionDelay: `${(index % 2) * 100}ms`,
-                }}
-              >
-                <VacancyCard
-                  vacancy={vacancy}
-                  onApply={setSelectedVacancy}
-                  isNew={index < 3}
-                />
-              </div>
-            ))}
-          </div>
-
-          {filteredVacancies.length === 0 && (
-            <div className="text-center py-20 animate-fade-in">
-              <p className="text-muted-foreground text-xl">
-                No positions found matching your search.
-              </p>
+          {/* Loading State */}
+          {loading && (
+            <div className="flex flex-col items-center justify-center py-20 animate-fade-in">
+              <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
+              <p className="text-muted-foreground text-xl">Loading vacancies...</p>
             </div>
+          )}
+
+          {/* Error State */}
+          {error && !loading && (
+            <div className="text-center py-20 animate-fade-in">
+              <p className="text-red-500 text-xl mb-4">Failed to load vacancies</p>
+              <p className="text-muted-foreground">{error}</p>
+              <Button
+                onClick={() => window.location.reload()}
+                className="mt-4 bg-gradient-primary"
+              >
+                Retry
+              </Button>
+            </div>
+          )}
+
+          {/* Vacancies Grid */}
+          {!loading && !error && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-12 max-w-7xl mx-auto">
+                {paginatedVacancies.map((vacancy, index) => (
+                  <div
+                    key={vacancy.id}
+                    data-id={vacancy.id}
+                    data-index={index}
+                    className="vacancy-item opacity-0 transition-all duration-500"
+                    style={{
+                      minHeight: "500px",
+                      transitionDelay: `${(index % 2) * 100}ms`,
+                    }}
+                  >
+                    <VacancyCard
+                      vacancy={vacancy}
+                      isNew={false}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {filteredVacancies.length === 0 && !loading && (
+                <div className="text-center py-20 animate-fade-in">
+                  <p className="text-muted-foreground text-xl">
+                    No positions found matching your search.
+                  </p>
+                </div>
+              )}
+            </>
           )}
 
           {/* Pagination */}
@@ -395,11 +251,10 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
                 <button
                   key={page}
                   onClick={() => setCurrentPage(page)}
-                  className={`px-4 py-2 rounded transition ${
-                    page === currentPage
-                      ? "bg-red-700 text-white"
-                      : "bg-gray-800 text-gray-300 hover:bg-gray-700"
-                  }`}
+                  className={`px-4 py-2 rounded transition ${page === currentPage
+                    ? "bg-red-700 text-white"
+                    : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                    }`}
                 >
                   {page}
                 </button>
@@ -415,12 +270,6 @@ export const VerticalScrollVacancies = ({ onShowSignIn }: VerticalScrollVacancie
           )}
         </div>
       </section>
-
-      <ApplicationModal
-        vacancy={selectedVacancy}
-        isOpen={!!selectedVacancy}
-        onClose={() => setSelectedVacancy(null)}
-      />
     </>
   );
 };
