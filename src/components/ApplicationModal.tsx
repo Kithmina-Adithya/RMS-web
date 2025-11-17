@@ -12,7 +12,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { Upload, FileText, X, Loader2 } from "lucide-react";
-import { Vacancy } from "./VacancyCard";
+import { Vacancy } from "@/services/vacancy";
+import { applicationService } from "@/services/application";
+import { authService } from "@/services/auth";
 
 interface ApplicationModalProps {
   vacancy: Vacancy | null;
@@ -28,6 +30,7 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
     coverLetter: "",
   });
   const [cvFile, setCvFile] = useState<File | null>(null);
+  const [coverLetterFile, setCoverLetterFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -84,21 +87,54 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
       return;
     }
 
+    if (!vacancy) {
+      toast({
+        title: "Error",
+        description: "Vacancy information is missing",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const currentUser = authService.getCurrentUser();
+    if (!currentUser || !currentUser.candidate_id) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to submit your application",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
-    // Simulate application submission with delay
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    try {
+      await applicationService.submitApplication(
+        vacancy.id,
+        cvFile,
+        coverLetterFile || undefined
+      );
 
-    toast({
-      title: "Application Submitted!",
-      description: `Your application for ${vacancy?.title} has been received. We'll be in touch soon.`,
-    });
+      toast({
+        title: "Application Submitted!",
+        description: `Your application for ${vacancy.title} has been received. We'll be in touch soon.`,
+      });
 
-    // Reset form
-    setFormData({ name: "", email: "", phone: "", coverLetter: "" });
-    setCvFile(null);
-    setIsSubmitting(false);
-    onClose();
+      // Reset form
+      setFormData({ name: "", email: "", phone: "", coverLetter: "" });
+      setCvFile(null);
+      setCoverLetterFile(null);
+      onClose();
+    } catch (error) {
+      console.error('Submission error:', error);
+      toast({
+        title: "Submission Failed",
+        description: error instanceof Error ? error.message : "An error occurred while submitting your application",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -120,11 +156,10 @@ export const ApplicationModal = ({ vacancy, isOpen, onClose }: ApplicationModalP
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
-              className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-                dragActive
-                  ? "border-primary bg-primary/10"
-                  : "border-border hover:border-primary/50"
-              }`}
+              className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${dragActive
+                ? "border-primary bg-primary/10"
+                : "border-border hover:border-primary/50"
+                }`}
             >
               <input
                 type="file"
